@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://u322ogce7ntn"]
 
 [ext_resource type="Material" uid="uid://bmefame5i7v63" path="res://pew material.tres" id="1_2vtxk"]
-[ext_resource type="PackedScene" uid="uid://cc1m2a1obsyn4" path="res://addons/fpc/character.tscn" id="1_y68r1"]
 [ext_resource type="Script" uid="uid://crjgek15e7jkl" path="res://addons/csg_blockout/scripts/shapes/csg_wedge_3d.gd" id="2_b3kin"]
 [ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="3_y68r1"]
+[ext_resource type="Script" uid="uid://bav4hbmnned2" path="res://fps_dude.gd" id="4_y68r1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2vtxk"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -20,8 +20,6 @@ ambient_light_energy = 0.5
 glow_enabled = true
 
 [node name="Node3D" type="Node3D" unique_id=1536604390]
-
-[node name="Character" parent="." unique_id=1664366571 instance=ExtResource("1_y68r1")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2098485666]
 environment = SubResource("Environment_b3kin")
@@ -52,3 +50,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21244621, -0.5, 0.5311656)
 use_collision = true
 size = Vector3(17.5, 1, 13.5)
 material = ExtResource("3_y68r1")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=862108188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7324524, 0)
+script = ExtResource("4_y68r1")
+rot_speed = 180.0
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=2065759937]

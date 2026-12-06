@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://nb8daasaeu3i" path="res://pewpew/explosion.tscn" id="3_c5ar1"]
 [ext_resource type="Script" uid="uid://c5yb222btieol" path="res://pewpew/ufo_spawner.gd" id="4_gm47b"]
 [ext_resource type="PackedScene" uid="uid://bgqes424lyube" path="res://pewpew/path_2d.tscn" id="7_aj55d"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="7_jkgrt"]
 [ext_resource type="Script" uid="uid://mua8i1vot04l" path="res://pewpew/spawn_area.gd" id="8_jmugp"]
 [ext_resource type="AudioStream" uid="uid://bujybr7vxvcig" path="res://spawn_area_sound.sfxr" id="9_e3dje"]
 [ext_resource type="Script" uid="uid://2lojigk533dq" path="res://pewpew/gravity_well.gd" id="11_jkgrt"]
@@ -29,6 +30,7 @@ stream = ExtResource("2_ejtda")
 position = Vector2(329, 163)
 rotation = 5.68262
 collision_mask = 5
+line_size = 1
 color = Color(0, 1, 0.25, 0.847059)
 turn_rate = 90.0
 speed = 500.0
@@ -75,6 +77,10 @@ offset_top = 419.0
 offset_right = 344.0
 offset_bottom = 494.0
 text = "ufo_COUNT: 0"
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=233770699]
+position = Vector2(355, 91)
+texture = ExtResource("7_jkgrt")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=190221131]
 position = Vector2(775, 259)

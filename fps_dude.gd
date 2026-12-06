@@ -9,6 +9,18 @@ var relative:Vector2 = Vector2.ZERO
 
 @export var ammo = 0
 
+func _input(event):
+	if event is InputEventMouseMotion and controlling:
+		relative = event.relative
+	if event.is_action_pressed("ui_cancel"):
+		if controlling:
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		else:			
+			Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		controlling = ! controlling
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -20,7 +32,6 @@ func _process(delta):
 	rotate(Vector3.DOWN, deg_to_rad(relative.x * deg_to_rad(rot_speed) * delta))
 	rotate(transform.basis.x,deg_to_rad(- relative.y * deg_to_rad(rot_speed) * delta))
 	
-	$"../Label".text = "AMMO: " + str(ammo)
 	relative = Vector2.ZERO
 	if can_move:
 		var v = Vector3.ZERO
@@ -36,7 +47,10 @@ func _process(delta):
 		
 		var movef = Input.get_axis("forward", "back")
 		if abs(movef) > 0:
-			velocity = global_transform.basis.z * speed * movef
+			var v1 = global_transform.basis.z
+			v1.y = 0
+			v1 = v1.normalized()
+			velocity = v1 * speed * movef
+			
 			move_and_slide()
-			# global_translate(global_transform.basis.z * speed * movef * mult * delta)
 					
